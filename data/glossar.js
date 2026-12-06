@@ -36,5 +36,27 @@ window.GLOSSAR = [
     s: 'Am Verzweigungspunkt teilt sich der Weg in zwei Zweige.' },
   { b: 'Kurzschluss', r: 'schaltungen', ds: '1', n: 'basis',
     e: 'Die beiden Pole der Spannungsquelle sind ohne Bauteil direkt verbunden. Die Kabel werden heiß – das ist gefährlich.',
-    s: 'Verbindet die Pole nie direkt mit einem Kabel, sonst entsteht ein Kurzschluss.' }
+    s: 'Verbindet die Pole nie direkt mit einem Kabel, sonst entsteht ein Kurzschluss.' },
+  // ---------- Elektronengas & Stromstärke (DS 2)
+  { b: 'Atomrumpf', r: 'stromstaerke', ds: '2', n: 'basis', kern: true,
+    e: 'Rest eines Metallatoms ohne seine freien Elektronen. Die Atomrümpfe sitzen fest an ihrem Platz und sind positiv geladen.',
+    s: 'Im Elektronengasmodell zeichnen wir jeden Atomrumpf als rotes Plus.' },
+  { b: 'freie Elektronen', g: 'Elektronen', r: 'stromstaerke', ds: '2', n: 'basis', kern: true,
+    e: 'Elektronen in einem Metall, die nicht an ein Atom gebunden sind. Sie können sich zwischen den Atomrümpfen bewegen.',
+    s: 'Die freien Elektronen sind schon vor dem Einschalten im ganzen Draht.' },
+  { b: 'Elektronengasmodell', r: 'stromstaerke', ds: '2', n: 'basis', kern: true,
+    e: 'Modell für ein Metall: Atomrümpfe sitzen fest, freie Elektronen bewegen sich dazwischen wie die Teilchen in einem Gas. Beim Einschalten werden alle Elektronen gleichzeitig angetrieben.',
+    s: 'Mit dem Elektronengasmodell erklären wir, warum die Lampe sofort leuchtet.' },
+  { b: 'Stromstärke', k: 'I', r: 'stromstaerke', ds: '2', n: 'basis', kern: true,
+    e: 'Gibt an, wie viele Elektronen in einer Sekunde durch eine Stelle des Leiters fließen. Formelzeichen I, Einheit Ampere (A).',
+    s: 'Die Stromstärke messen wir mit einem Amperemeter.' },
+  { b: 'Ampere', k: 'A', r: 'stromstaerke', ds: '2', n: 'basis', kern: true,
+    e: 'Einheit der Stromstärke. 1 A = 1000 mA (Milliampere).',
+    s: 'Durch die Lampe fließen 0,2 Ampere, also 200 Milliampere.' },
+  { b: 'Amperemeter', r: 'stromstaerke', ds: '2', n: 'basis', kern: true,
+    e: 'Messgerät für die Stromstärke. Es wird in Reihe in den Stromkreis geschaltet, damit alle Elektronen hindurchfließen.',
+    s: 'Wir trennen den Stromkreis auf und schalten das Amperemeter in Reihe hinein.' },
+  { b: 'Multimeter', r: 'stromstaerke', ds: '2', n: 'basis',
+    e: 'Messgerät, das man auf verschiedene Größen einstellen kann, zum Beispiel auf A= für die Stromstärke bei Gleichstrom.',
+    s: 'Am Multimeter beginnen wir immer mit dem größten Messbereich.' }
 ];

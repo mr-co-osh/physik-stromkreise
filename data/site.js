@@ -7,7 +7,8 @@ window.SITE = {
   fach: 'Physik 9/10', rahmen: 'Rahmenthema 1', titel: 'Stromkreise',
   /* Fachbegriffe, die in Übungen fett hervorgehoben werden (aus dem Glossar) */
   begriffe: ['Stromkreis', 'Spannungsquelle', 'Schaltplan', 'Schaltzeichen', 'Schalter', 'Reihenschaltung', 'Parallelschaltung',
-    'unverzweigt', 'verzweigt', 'Verzweigungspunkt', 'Kurzschluss'],
+    'unverzweigt', 'verzweigt', 'Verzweigungspunkt', 'Kurzschluss', 'Atomrumpf', 'freie Elektronen', 'Elektronengasmodell',
+    'Stromstärke', 'Ampere', 'Amperemeter', 'Multimeter'],
   leitfrage: 'Warum fliegt die Sicherung raus, wenn Wasserkocher, Föhn und Heizlüfter an derselben Mehrfachsteckdose hängen?',
   phasen: [
     { n: 1, name: 'Schaltungen und Stromstärke', ds: 'DS 1–3', anzahl: 3 },
@@ -23,6 +24,9 @@ window.SITE = {
   bereiche: [
     { id: 'schaltungen', phase: 1, ds: 'DS 1', titel: 'Reihe & parallel',
       text: 'Stromkreise nach Schaltplan bauen, Reihenschaltung und Parallelschaltung unterscheiden, Schaltpläne lesen',
+      items: [] },
+    { id: 'stromstaerke', phase: 1, ds: 'DS 2', titel: 'Elektronengas & Stromstärke',
+      text: 'Was im Draht passiert, wenn Strom fließt, Stromstärke messen und umrechnen',
       items: [] }
   ]
 };

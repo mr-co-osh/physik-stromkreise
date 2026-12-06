@@ -1,4 +1,4 @@
-/* Checkliste „Bin ich fit für die Lernkontrolle 1?“ Stromkreise – wächst mit dem Unterricht (Stand: DS 1)
+/* Checkliste „Bin ich fit für die Lernkontrolle 1?“ Stromkreise – wächst mit dem Unterricht (Stand: DS 2)
    ab = Arbeitsblätter zum Wiederholen; links = Übungen auf dieser Seite */
 window.CHECKLISTEN = {};
 window.CHECKLISTEN.lk1 = {
@@ -8,11 +8,14 @@ window.CHECKLISTEN.lk1 = {
   gruppen: [
     { titel: 'Basis', punkte: 0, n: 'basis', items: [
       { id: 'l1', t: 'eine Reihen- und eine Parallelschaltung nach Schaltplan aufbauen', ab: '01A', links: [['Glossar', 'glossar.html'], ['Fachwort-Trainer', 'fachwort-trainer.html']] },
-      { id: 'l2', t: 'an einem Schaltplan erkennen, ob eine Reihen- oder eine Parallelschaltung vorliegt', ab: '01A, 01B', links: [['Glossar', 'glossar.html']] }
+      { id: 'l2', t: 'an einem Schaltplan erkennen, ob eine Reihen- oder eine Parallelschaltung vorliegt', ab: '01A, 01B', links: [['Glossar', 'glossar.html']] },
+      { id: 'l3', t: 'mit dem Elektronengasmodell erklären, was im Draht passiert, wenn Strom fließt, und warum die Lampe sofort leuchtet', ab: '02A', links: [['Glossar', 'glossar.html'], ['Fachwort-Trainer', 'fachwort-trainer.html']] },
+      { id: 'l4', t: 'ein Amperemeter richtig in Reihe in den Stromkreis schalten', ab: '02B', links: [['Glossar', 'glossar.html']] },
+      { id: 'l5', t: 'Stromstärken in A und mA angeben und umrechnen', ab: '02B', links: [['Glossar', 'glossar.html']] }
     ] }
   ],
   tipps: [
-    'Lies den Merkkasten auf 01A noch einmal.',
+    'Lies die Merkkästen auf 01A und 02A noch einmal.',
     'Zeichne zu jeder Schaltung den Schaltplan aus dem Gedächtnis.'
   ]
 };
