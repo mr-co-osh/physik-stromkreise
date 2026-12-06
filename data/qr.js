@@ -10,5 +10,10 @@ window.QR = {
     "blatt": "PHY-EDY-08B_KWH",
     "ziel": "Geräte-Duell (Stufe 1–3)",
     "url": "sim/geraete-duell.html"
+  },
+  "cdt7": {
+    "blatt": "PHY-EDY-02_CYU",
+    "ziel": "Check your understanding DS 2 (Lösungen offen)",
+    "url": "cyu/02.html"
   }
 };
