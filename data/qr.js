@@ -15,5 +15,20 @@ window.QR = {
     "blatt": "PHY-EDY-02_CYU",
     "ziel": "Check your understanding DS 2 (Lösungen offen)",
     "url": "cyu/02.html"
+  },
+  "trjq": {
+    "blatt": "PHY-EDY-03A_STROMSTAERKE_GA (Aufbau 1)",
+    "ziel": "Gestufte Tipps Gruppenpuzzle DS 3, Aufbau 1",
+    "url": "tipps/03-1.html"
+  },
+  "ztu3": {
+    "blatt": "PHY-EDY-03A_STROMSTAERKE_GA (Aufbau 2)",
+    "ziel": "Gestufte Tipps Gruppenpuzzle DS 3, Aufbau 2",
+    "url": "tipps/03-2.html"
+  },
+  "zq7d": {
+    "blatt": "PHY-EDY-03A_STROMSTAERKE_GA (Aufbau 3)",
+    "ziel": "Gestufte Tipps Gruppenpuzzle DS 3, Aufbau 3",
+    "url": "tipps/03-3.html"
   }
 };
