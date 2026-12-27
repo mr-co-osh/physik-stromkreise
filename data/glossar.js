@@ -58,5 +58,18 @@ window.GLOSSAR = [
     s: 'Wir trennen den Stromkreis auf und schalten das Amperemeter in Reihe hinein.' },
   { b: 'Multimeter', r: 'stromstaerke', ds: '2', n: 'basis',
     e: 'Messgerät, das man auf verschiedene Größen einstellen kann, zum Beispiel auf A= für die Stromstärke bei Gleichstrom.',
-    s: 'Am Multimeter beginnen wir immer mit dem größten Messbereich.' }
+    s: 'Am Multimeter beginnen wir immer mit dem größten Messbereich.' },
+  // ---------- Stromstärke in Schaltungen (DS 3)
+  { b: 'Messstelle', r: 'stromstaerke', ds: '3', n: 'basis',
+    e: 'Stelle im Stromkreis, an der das Amperemeter eingebaut wird.',
+    s: 'An jeder Messstelle haben wir die Stromstärke gemessen.' },
+  { b: 'Gesamtstromstärke', k: 'I', r: 'stromstaerke', ds: '3', n: 'basis',
+    e: 'Stromstärke vor der Verzweigung. Sie ist so groß wie die Teilstromstärken zusammen: I = I₁ + I₂.',
+    s: 'Die Gesamtstromstärke misst man vor der Verzweigung.' },
+  { b: 'Teilstromstärke', k: 'I₁, I₂', r: 'stromstaerke', ds: '3', n: 'basis',
+    e: 'Stromstärke in einem Zweig einer Parallelschaltung.',
+    s: 'Die beiden Teilstromstärken ergeben zusammen die Gesamtstromstärke.' },
+  { b: 'Messungenauigkeit', r: 'stromstaerke', ds: '3', n: 'basis',
+    e: 'Kleine Unterschiede zwischen Messwerten, obwohl die Größe gleich ist. Sie entstehen zum Beispiel durch das Messgerät oder die Kontakte.',
+    s: '208 mA und 211 mA – der Unterschied ist Messungenauigkeit.' }
 ];

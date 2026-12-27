@@ -25,8 +25,8 @@ window.SITE = {
     { id: 'schaltungen', phase: 1, ds: 'DS 1', titel: 'Reihe & parallel',
       text: 'Stromkreise nach Schaltplan bauen, Reihenschaltung und Parallelschaltung unterscheiden, Schaltpläne lesen',
       items: [] },
-    { id: 'stromstaerke', phase: 1, ds: 'DS 2', titel: 'Elektronengas & Stromstärke',
-      text: 'Was im Draht passiert, wenn Strom fließt, Stromstärke messen und umrechnen',
+    { id: 'stromstaerke', phase: 1, ds: 'DS 2–3', titel: 'Elektronengas & Stromstärke',
+      text: 'Was im Draht passiert, wenn Strom fließt, Stromstärke messen und umrechnen, Stromstärke in Reihe und parallel',
       items: [] }
   ]
 };
