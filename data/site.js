@@ -19,7 +19,8 @@ window.SITE = {
   werkzeuge: [
     { id: 'glossar', titel: 'Glossar', text: 'Alle Fachwörter mit Erklärung und Beispielsatz', href: 'glossar.html' },
     { id: 'fachwort', titel: 'Fachwort-Trainer', text: 'Vokabelkasten mit fünf Fächern', href: 'fachwort-trainer.html' },
-    { id: 'checkliste', titel: 'Checkliste', text: 'Bin ich fit für die Lernkontrolle?', href: 'checkliste.html' }
+    { id: 'checkliste', titel: 'Checkliste', text: 'Bin ich fit für die Lernkontrolle?', href: 'checkliste.html' },
+    { id: 'test', titel: 'Fit für die Lernkontrolle', text: 'Beispielaufgaben für Kurztest und Klassenarbeit', href: 'test-training/kurztest.html' }
   ],
   bereiche: [
     { id: 'schaltungen', phase: 1, ds: 'DS 1', titel: 'Reihe & parallel',

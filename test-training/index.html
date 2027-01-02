@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fit für die Lernkontrolle · Klassenarbeit · Stromkreise</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tabs a { font: 700 16px var(--f-text); text-decoration: none; padding: 10px 16px; border-radius: 10px; min-height: 44px; display: inline-flex; align-items: center; border: 2px solid var(--line); color: var(--text); background: var(--surface); }
+  .tabs a[aria-current="page"] { border-color: var(--blue); background: var(--blue); color: #fff; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tabs a[aria-current="page"] { color: #0B1824; } }
+  :root[data-theme="dark"] .tabs a[aria-current="page"] { color: #0B1824; }
+  .facts { display: flex; gap: 8px 20px; flex-wrap: wrap; font-size: 16px; color: var(--muted); }
+  .facts b { color: var(--ink); }
+  .task { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .task-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 14px 20px; border-bottom: 2px solid var(--blue); }
+  .task.star .task-head { border-color: var(--green); }
+  .task-head h2 { font-size: 21px; }
+  .task.star .task-head h2 { color: var(--green-d); }
+  .task-head span { font-size: 15px; color: var(--muted); font-weight: 700; }
+  .task-body { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 12px; }
+  .task-body p { max-width: 70ch; }
+  .sub { display: grid; grid-template-columns: 36px 1fr; gap: 4px; }
+  .sub b { color: var(--ink); }
+  .sub.star b { color: var(--green-d); }
+  figure { margin: 0; background: #fff; border: 1.5px solid var(--green); border-radius: 10px; padding: 8px; max-width: 640px; }
+  figure img { display: block; width: 100%; height: auto; }
+  figcaption { font-size: 14px; color: #33475B; padding: 6px 4px 0; }
+  .checks { display: flex; flex-direction: column; gap: 6px; }
+  .checks label { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; cursor: pointer; font-size: 17px; }
+  .checks input { width: 22px; height: 22px; margin-top: 1px; accent-color: var(--blue); flex: none; }
+  .checks label.right { border-color: var(--green-d); background: var(--mint); }
+  .checks label.wrong { border-color: var(--bad); background: var(--bad-soft); }
+  .answer { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .answer input { flex: 1 1 160px; min-width: 0; max-width: 240px; font: 700 20px var(--f-text); padding: 10px 12px; min-height: 50px; border: 2px solid var(--blue); border-radius: 10px; background: var(--surface); color: var(--ink); }
+  .answer .unit { font-size: 19px; font-weight: 700; color: var(--ink); }
+  .fb { font-weight: 700; min-height: 1.4em; }
+  .fb.ok { color: var(--green-d); } .fb.bad { color: var(--bad); } .fb.warn { color: var(--warn); }
+  textarea { font: 17px/1.45 var(--f-text); width: 100%; max-width: 70ch; min-height: 96px; padding: 10px 12px; border: 2px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); resize: vertical; }
+  textarea:focus { border-color: var(--blue); outline: none; }
+  details { border: 1.5px solid var(--green); border-radius: 10px; background: var(--mint); }
+  summary { cursor: pointer; padding: 10px 14px; font-weight: 700; color: var(--green-d); min-height: 44px; display: flex; align-items: center; }
+  details > div { padding: 0 14px 14px; display: flex; flex-direction: column; gap: 8px; color: var(--text); }
+  details ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+  .lang { background: var(--sky); border-radius: 10px; padding: 10px 14px; font-size: 16px; }
+  .lang b { color: var(--ink); }
+  .new { font-size: 13px; font-weight: 700; color: var(--blue); }
+  .selgrid { display: flex; flex-direction: column; gap: 10px; }
+  .selrow { border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 12px 12px; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 14px; }
+  .selrow legend { font-weight: 700; color: var(--ink); padding: 0 4px; }
+  .selrow label { display: flex; flex-direction: column; gap: 2px; font-size: 14px; color: var(--muted); }
+  .selrow select { font: 700 17px var(--f-text); min-height: 44px; padding: 4px 6px; border: 2px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); max-width: 100%; }
+  .selrow select.right { border-color: var(--green-d); background: var(--mint); }
+  .selrow select.wrong { border-color: var(--bad); background: var(--bad-soft); }
+  .bilder { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-around; }
+  .bilder svg { width: 100%; max-width: 190px; flex: 1 1 140px; }
+  .answer label.q { font-weight: 700; color: var(--ink); min-width: 0; }
+  figure svg { display: block; width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<header class="band band-mini"><div class="wrap"><a class="back" href="../">← Stromkreise</a><h1>Fit für die Lernkontrolle</h1></div></header>
+<main class="wrap">
+  <section class="page-intro">
+    <nav class="tabs" aria-label="Prüfung wählen"><a href="kurztest.html">Kurztest (DS 5)</a><a href="index.html" aria-current="page">Klassenarbeit (DS 10)</a></nav>
+    <h2 style="font-size:26px">Fit für die Klassenarbeit Stromkreise</h2>
+    <p>So ähnlich sehen die Aufgaben aus. Bearbeite zuerst selbst – im Heft oder hier – und klappe dann die Lösung auf. Die Aufgaben werden nicht bewertet.</p>
+    <div class="facts"><span><b>45 Minuten</b> Bearbeitungszeit</span><span>Aufgaben mit <b style="color:var(--green-d)">★</b> sind für das erweiterte Niveau</span></div>
+    <p><a href="../checkliste.html">Checkliste: Bin ich fit für die Lernkontrolle? →</a></p>
+  </section>
+<article class="task"><div class="task-head"><h2>Aufgabe 1: Elektrische Größen</h2><span>4 P</span></div><div class="task-body"><p>Wähle in jeder Zeile das Formelzeichen und die Einheit.</p><div class="selgrid" data-selects><fieldset class="selrow"><legend>Stromstärke</legend><label><span>Formelzeichen</span><select data-ok="I"><option value="">–</option><option>I</option><option>U</option><option>R</option><option>P</option></select></label><label><span>Einheit (Name)</span><select data-ok="Ampere"><option value="">–</option><option>Ampere</option><option>Volt</option><option>Ohm</option><option>Watt</option></select></label><label><span>Einheit (Zeichen)</span><select data-ok="A"><option value="">–</option><option>A</option><option>V</option><option>Ω</option><option>W</option></select></label></fieldset><fieldset class="selrow"><legend>Spannung</legend><label><span>Formelzeichen</span><select data-ok="U"><option value="">–</option><option>I</option><option>U</option><option>R</option><option>P</option></select></label><label><span>Einheit (Name)</span><select data-ok="Volt"><option value="">–</option><option>Ampere</option><option>Volt</option><option>Ohm</option><option>Watt</option></select></label><label><span>Einheit (Zeichen)</span><select data-ok="V"><option value="">–</option><option>A</option><option>V</option><option>Ω</option><option>W</option></select></label></fieldset><fieldset class="selrow"><legend>Widerstand</legend><label><span>Formelzeichen</span><select data-ok="R"><option value="">–</option><option>I</option><option>U</option><option>R</option><option>P</option></select></label><label><span>Einheit (Name)</span><select data-ok="Ohm"><option value="">–</option><option>Ampere</option><option>Volt</option><option>Ohm</option><option>Watt</option></select></label><label><span>Einheit (Zeichen)</span><select data-ok="Ω"><option value="">–</option><option>A</option><option>V</option><option>Ω</option><option>W</option></select></label></fieldset><fieldset class="selrow"><legend>Leistung</legend><label><span>Formelzeichen</span><select data-ok="P"><option value="">–</option><option>I</option><option>U</option><option>R</option><option>P</option></select></label><label><span>Einheit (Name)</span><select data-ok="Watt"><option value="">–</option><option>Ampere</option><option>Volt</option><option>Ohm</option><option>Watt</option></select></label><label><span>Einheit (Zeichen)</span><select data-ok="W"><option value="">–</option><option>A</option><option>V</option><option>Ω</option><option>W</option></select></label></fieldset></div><div class="answer"><button class="btn chk-btn" type="button">Prüfen</button><span class="chk-fb fb" aria-live="polite"></span></div><details><summary>Lösung anzeigen</summary><div><ul><li>Stromstärke I in Ampere (A) · Spannung U in Volt (V) · Widerstand R in Ohm (Ω) · Leistung P in Watt (W).</li><li>Je richtige Zeile 1 P.</li></ul></div></details></div></article>
+<article class="task"><div class="task-head"><h2>Aufgabe 2: Reihenschaltung</h2><span>5 P</span></div><div class="task-body"><p>Zwei Lampen sind in Reihe an 9&nbsp;V angeschlossen. An L₁ liegen 4&nbsp;V. Es fließen 0,3&nbsp;A.</p><div class="sub"><b>a)</b><span>Spannung an L₂ (1 P)</span></div><form class="answer" data-wert="5"><label class="q" for="z129">U₂ =</label><input id="z129" inputmode="decimal" autocomplete="off"><span class="unit">V</span><button class="btn" type="submit">Prüfen</button><span class="fb" aria-live="polite"></span></form><div class="sub"><b>b)</b><span>Stromstärke zwischen L₁ und L₂ (1 P)</span></div><form class="answer" data-wert="0.3"><label class="q" for="z130">I =</label><input id="z130" inputmode="decimal" autocomplete="off"><span class="unit">A</span><button class="btn" type="submit">Prüfen</button><span class="fb" aria-live="polite"></span></form><div class="sub"><b>c)</b><span>Wie schließt du ein Voltmeter an, um U₂ zu messen? (2 P)</span></div><label class="sr" for="t131">Deine Antwort</label><textarea id="t131" placeholder="Schreibe hier oder ins Heft."></textarea><div class="sub"><b>d)</b><span>Was passiert, wenn man L₂ herausdreht? Begründe. (1 P)</span></div><label class="sr" for="t132">Deine Antwort</label><textarea id="t132" placeholder="Schreibe hier oder ins Heft."></textarea><details><summary>Lösung anzeigen</summary><div><ul><li><b>a)</b> U₂ = 9&nbsp;V − 4&nbsp;V = 5&nbsp;V.</li><li><b>b)</b> I = 0,3&nbsp;A, in Reihe ist die Stromstärke überall gleich.</li><li><b>c)</b> Parallel zu L₂ (1 P), also ein Anschluss vor und einer hinter L₂ (1 P).</li><li><b>d)</b> L₁ geht auch aus, weil der Stromkreis unterbrochen ist.</li></ul></div></details></div></article>
+<article class="task"><div class="task-head"><h2>Aufgabe 3: Parallelschaltung</h2><span>3 P</span></div><div class="task-body"><p>Eine Lichterkette hat zwei Zweige, die parallel an 230&nbsp;V angeschlossen sind. Durch den einen fließen 0,2&nbsp;A, durch den anderen 0,1&nbsp;A.</p><div class="sub"><b>a)</b><span>Gesamtstromstärke vor der Verzweigung (1 P)</span></div><form class="answer" data-wert="0.3"><label class="q" for="z133">I =</label><input id="z133" inputmode="decimal" autocomplete="off"><span class="unit">A</span><button class="btn" type="submit">Prüfen</button><span class="fb" aria-live="polite"></span></form><div class="sub"><b>b)</b><span>Spannung an jedem Zweig (1 P)</span></div><form class="answer" data-wert="230"><label class="q" for="z134">U =</label><input id="z134" inputmode="decimal" autocomplete="off"><span class="unit">V</span><button class="btn" type="submit">Prüfen</button><span class="fb" aria-live="polite"></span></form><div class="sub"><b>c)</b><span>Warum sind die Lampen in einer Wohnung parallel geschaltet? (1 P)</span></div><label class="sr" for="t135">Deine Antwort</label><textarea id="t135" placeholder="Schreibe hier oder ins Heft."></textarea><details><summary>Lösung anzeigen</summary><div><ul><li><b>a)</b> I = 0,2&nbsp;A + 0,1&nbsp;A = 0,3&nbsp;A.</li><li><b>b)</b> U = 230&nbsp;V an jedem Zweig.</li><li><b>c)</b> Jede Lampe bekommt die volle Spannung und lässt sich einzeln schalten. Fällt eine aus, leuchten die anderen weiter.</li></ul></div></details></div></article>
+<article class="task"><div class="task-head"><h2>Aufgabe 4: Kennlinien</h2><span>3 P + ★ 2 P</span></div><div class="task-body"><figure><svg viewBox="0 0 600 300" role="img" aria-label="I-U-Diagramm mit den Kennlinien von Bauteil A und Bauteil B"><line x1="70.0" y1="250" x2="70.0" y2="30" stroke="#C9D6E2" stroke-width="1"/><text x="70.0" y="270" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#0B1824">0</text><line x1="146.66666666666666" y1="250" x2="146.66666666666666" y2="30" stroke="#C9D6E2" stroke-width="1"/><text x="146.66666666666666" y="270" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#0B1824">1</text><line x1="223.33333333333331" y1="250" x2="223.33333333333331" y2="30" stroke="#C9D6E2" stroke-width="1"/><text x="223.33333333333331" y="270" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#0B1824">2</text><line x1="300.0" y1="250" x2="300.0" y2="30" stroke="#C9D6E2" stroke-width="1"/><text x="300.0" y="270" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#0B1824">3</text><line x1="376.66666666666663" y1="250" x2="376.66666666666663" y2="30" stroke="#C9D6E2" stroke-width="1"/><text x="376.66666666666663" y="270" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#0B1824">4</text><line x1="453.33333333333337" y1="250" x2="453.33333333333337" y2="30" stroke="#C9D6E2" stroke-width="1"/><text x="453.33333333333337" y="270" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#0B1824">5</text><line x1="530.0" y1="250" x2="530.0" y2="30" stroke="#C9D6E2" stroke-width="1"/><text x="530.0" y="270" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#0B1824">6</text><line x1="70" y1="250.0" x2="530" y2="250.0" stroke="#C9D6E2" stroke-width="1"/><text x="62" y="255.0" text-anchor="end" font-family="sans-serif" font-size="17" fill="#0B1824">0,0</text><line x1="70" y1="213.33333333333331" x2="530" y2="213.33333333333331" stroke="#C9D6E2" stroke-width="1"/><text x="62" y="218.33333333333331" text-anchor="end" font-family="sans-serif" font-size="17" fill="#0B1824">0,1</text><line x1="70" y1="176.66666666666666" x2="530" y2="176.66666666666666" stroke="#C9D6E2" stroke-width="1"/><text x="62" y="181.66666666666666" text-anchor="end" font-family="sans-serif" font-size="17" fill="#0B1824">0,2</text><line x1="70" y1="140.0" x2="530" y2="140.0" stroke="#C9D6E2" stroke-width="1"/><text x="62" y="145.0" text-anchor="end" font-family="sans-serif" font-size="17" fill="#0B1824">0,3</text><line x1="70" y1="103.33333333333331" x2="530" y2="103.33333333333331" stroke="#C9D6E2" stroke-width="1"/><text x="62" y="108.33333333333331" text-anchor="end" font-family="sans-serif" font-size="17" fill="#0B1824">0,4</text><line x1="70" y1="66.66666666666666" x2="530" y2="66.66666666666666" stroke="#C9D6E2" stroke-width="1"/><text x="62" y="71.66666666666666" text-anchor="end" font-family="sans-serif" font-size="17" fill="#0B1824">0,5</text><line x1="70" y1="30.0" x2="530" y2="30.0" stroke="#C9D6E2" stroke-width="1"/><text x="62" y="35.0" text-anchor="end" font-family="sans-serif" font-size="17" fill="#0B1824">0,6</text><path d="M70,250 H544 M70,250 V16" stroke="#0B1824" stroke-width="2"/><text x="538" y="288" text-anchor="end" font-family="sans-serif" font-size="17" font-weight="700" fill="#0B1824">U in V</text><text x="20" y="10" font-family="sans-serif" font-size="17" font-weight="700" fill="#0B1824">I in A</text><path d="M70.0,250.0 L530.0,66.66666666666666" stroke="#1F6FB2" stroke-width="3.2" fill="none"/><polyline points="70.0,250.0 77.7,237.5 85.3,225.7 93.0,214.7 100.7,204.3 108.3,194.6 116.0,185.4 123.7,176.8 131.3,168.7 139.0,161.1 146.7,154.0 154.3,147.3 162.0,141.0 169.7,135.1 177.3,129.6 185.0,124.4 192.7,119.5 200.3,114.8 208.0,110.5 215.7,106.5 223.3,102.6 231.0,99.1 238.7,95.7 246.3,92.5 254.0,89.6 261.7,86.8 269.3,84.1 277.0,81.7 284.7,79.4 292.3,77.2 300.0,75.1 307.7,73.2 315.3,71.4 323.0,69.7 330.7,68.1 338.3,66.6 346.0,65.2 353.7,63.9 361.3,62.7 369.0,61.5 376.7,60.4 384.3,59.4 392.0,58.4 399.7,57.5 407.3,56.7 415.0,55.9 422.7,55.1 430.3,54.4 438.0,53.8 445.7,53.1 453.3,52.6 461.0,52.0 468.7,51.5 476.3,51.0 484.0,50.5 491.7,50.1 499.3,49.7 507.0,49.3 514.7,49.0 522.3,48.6 530.0,48.3" stroke="#C2410C" stroke-width="3.2" fill="none"/><text x="422.66666666666663" y="129.0" font-family="sans-serif" font-size="19" font-weight="700" fill="#1F6FB2">Bauteil A</text><text x="246.33333333333331" y="66.66666666666666" font-family="sans-serif" font-size="19" font-weight="700" fill="#C2410C">Bauteil B</text></svg><figcaption>Kennlinien von zwei Bauteilen</figcaption></figure><div class="sub"><b>a)</b><span>Welches Bauteil ist ein ohmscher Widerstand? (1 P)</span></div><div class="checks" data-checks><label><input type="checkbox" name="g136" data-ok="1"> Bauteil A</label><label><input type="checkbox" name="g136" data-ok="0"> Bauteil B</label></div><div class="answer"><button class="btn chk-btn" type="button">Prüfen</button><span class="chk-fb fb" aria-live="polite"></span></div><div class="sub"><b>b)</b><span>Begründe deine Antwort mit dem Diagramm. (2 P)</span></div><label class="sr" for="t137">Deine Antwort</label><textarea id="t137" placeholder="Schreibe hier oder ins Heft."></textarea><p class="lang"><b>Satzanfänge:</b> „Die Kennlinie von Bauteil … ist … Wenn die Spannung doppelt so groß ist, …“</p><div class="sub star"><b>★ c)</b><span>Bauteil B ist eine Glühlampe. Erkläre die Form ihrer Kennlinie. (2 P)</span></div><label class="sr" for="t138">Deine Antwort</label><textarea id="t138" placeholder="Schreibe hier oder ins Heft."></textarea><details><summary>Lösung anzeigen</summary><div><ul><li><b>a)</b> Bauteil A.</li><li><b>b)</b> Die Kennlinie ist eine Gerade durch den Ursprung (1 P). Doppelte Spannung ergibt doppelte Stromstärke, der Widerstand bleibt gleich (1 P).</li><li><b>★ c)</b> Der Glühdraht wird mit steigender Stromstärke heiß (1 P). Dadurch wird sein Widerstand größer, und die Stromstärke steigt immer weniger an (1 P).</li></ul></div></details></div></article>
+<article class="task"><div class="task-head"><h2>Aufgabe 5: Widerstand</h2><span>4 P</span></div><div class="task-body"><p>An einem Draht liegen 12&nbsp;V. Es fließen 0,4&nbsp;A.</p><div class="sub"><b>a)</b><span>Berechne seinen Widerstand. (2 P)</span></div><form class="answer" data-wert="30"><label class="q" for="z139">R =</label><input id="z139" inputmode="decimal" autocomplete="off"><span class="unit">Ω</span><button class="btn" type="submit">Prüfen</button><span class="fb" aria-live="polite"></span></form><div class="sub"><b>b)</b><span>Der Draht wird mit einem Widerstand von 20&nbsp;Ω in Reihe geschaltet. Gesamtwiderstand? (1 P)</span></div><form class="answer" data-wert="50"><label class="q" for="z140">R =</label><input id="z140" inputmode="decimal" autocomplete="off"><span class="unit">Ω</span><button class="btn" type="submit">Prüfen</button><span class="fb" aria-live="polite"></span></form><div class="sub"><b>c)</b><span>Schaltet man die beiden Widerstände parallel, ist der Gesamtwiderstand … (1 P)</span></div><div class="checks" data-checks><label><input type="checkbox" name="g141" data-ok="0"> größer als 30&nbsp;Ω</label><label><input type="checkbox" name="g141" data-ok="1"> kleiner als 20&nbsp;Ω</label></div><div class="answer"><button class="btn chk-btn" type="button">Prüfen</button><span class="chk-fb fb" aria-live="polite"></span></div><details><summary>Lösung anzeigen</summary><div><ul><li><b>a)</b> R = U : I = 12&nbsp;V : 0,4&nbsp;A = 30&nbsp;Ω.</li><li><b>b)</b> R = 30&nbsp;Ω + 20&nbsp;Ω = 50&nbsp;Ω.</li><li><b>c)</b> Kleiner als 20&nbsp;Ω: Parallel gibt es zwei Wege für die Elektronen, deshalb ist der Gesamtwiderstand kleiner als der kleinste Einzelwiderstand.</li></ul></div></details></div></article>
+<article class="task"><div class="task-head"><h2>Aufgabe 6: Leistung und Energie</h2><span>5 P</span></div><div class="task-body"><p>Ein Wasserkocher hat die Leistung 2000&nbsp;W und wird an 230&nbsp;V betrieben. Er läuft jeden Tag 10&nbsp;Minuten.</p><div class="sub"><b>a)</b><span>Berechne die Stromstärke. Runde sinnvoll. (2 P)</span></div><form class="answer" data-wert="8.7"><label class="q" for="z142">I ≈</label><input id="z142" inputmode="decimal" autocomplete="off"><span class="unit">A</span><button class="btn" type="submit">Prüfen</button><span class="fb" aria-live="polite"></span></form><div class="sub"><b>b)</b><span>Wie viel Energie wandelt der Wasserkocher in 30&nbsp;Tagen um? (2 P)</span></div><form class="answer" data-wert="10"><label class="q" for="z143">E =</label><input id="z143" inputmode="decimal" autocomplete="off"><span class="unit">kWh</span><button class="btn" type="submit">Prüfen</button><span class="fb" aria-live="polite"></span></form><div class="sub"><b>c)</b><span>Was kostet das bei 0,37&nbsp;€ pro kWh? (1 P)</span></div><form class="answer" data-wert="3.7"><label class="q" for="z144">Kosten =</label><input id="z144" inputmode="decimal" autocomplete="off"><span class="unit">€</span><button class="btn" type="submit">Prüfen</button><span class="fb" aria-live="polite"></span></form><details><summary>Lösung anzeigen</summary><div><ul><li><b>a)</b> I = P : U = 2000&nbsp;W : 230&nbsp;V ≈ 8,7&nbsp;A.</li><li><b>b)</b> 10&nbsp;Minuten = 1/6&nbsp;h. E = 2&nbsp;kW · 1/6&nbsp;h · 30 = 10&nbsp;kWh.</li><li><b>c)</b> 10&nbsp;kWh · 0,37&nbsp;€ pro kWh = 3,70&nbsp;€.</li></ul></div></details></div></article>
+<article class="task"><div class="task-head"><h2>Aufgabe 7: Sicherheit</h2><span>4 P + ★ 2 P</span></div><div class="task-body"><div class="sub"><b>a)</b><span>Wozu dient eine Sicherung? (2 P)</span></div><label class="sr" for="t145">Deine Antwort</label><textarea id="t145" placeholder="Schreibe hier oder ins Heft."></textarea><div class="sub"><b>b)</b><span>Nenne zwei Regeln für den sicheren Umgang mit Elektrizität. (2 P)</span></div><label class="sr" for="t146">Deine Antwort</label><textarea id="t146" placeholder="Schreibe hier oder ins Heft."></textarea><div class="sub star"><b>★ c)</b><span>Ein Vogel sitzt auf einer Hochspannungsleitung und bleibt unverletzt. Ein Mensch auf einer Leiter, der die Leitung berührt, ist in Lebensgefahr. Erkläre den Unterschied. (2 P)</span></div><label class="sr" for="t147">Deine Antwort</label><textarea id="t147" placeholder="Schreibe hier oder ins Heft."></textarea><details><summary>Lösung anzeigen</summary><div><ul><li><b>a)</b> Sie unterbricht den Stromkreis, wenn die Stromstärke zu groß wird (1 P), bevor die Kabel zu heiß werden und ein Brand entsteht (1 P).</li><li><b>b)</b> Zum Beispiel: nicht mit nassen Händen an Geräte und Steckdosen; beschädigte Kabel nicht benutzen; Stecker am Stecker ziehen, nicht am Kabel; Mehrfachsteckdosen nicht hintereinanderstecken (je 1 P).</li><li><b>★ c)</b> Der Vogel berührt nur eine Leitung. Zwischen seinen Füßen gibt es fast keine Spannung, durch ihn fließt kein Strom (1 P). Der Mensch ist über die Leiter mit der Erde verbunden. Zwischen Leitung und Erde liegt eine hohe Spannung, deshalb fließt Strom durch seinen Körper (1 P).</li></ul></div></details></div></article>
+  <section class="page-intro" style="gap:8px"><h2 style="font-size:20px">Weiter üben</h2><p><a href="../fachwort-trainer.html">Fachwort-Trainer →</a> · <a href="../glossar.html">Glossar →</a> · <a href="../cyu/02.html">Check your understanding DS 2 →</a> · <a href="../cyu/04.html">DS 4 →</a> · <a href="../cyu/07.html">DS 7 →</a></p></section>
+</main>
+
+<script src="../data/site.js"></script>
+<script src="../assets/app.js"></script>
+<script>
+(function () {
+  var A = window.App;
+  document.querySelectorAll('[data-checks]').forEach(function (box) {
+    var row = box.nextElementSibling, btn = row.querySelector('.chk-btn'), fb = row.querySelector('.chk-fb');
+    btn.onclick = function () {
+      var all = box.querySelectorAll('input'), ok = 0;
+      all.forEach(function (i) {
+        var lab = i.parentNode, should = i.dataset.ok === '1';
+        lab.classList.remove('right', 'wrong');
+        if (i.checked === should) { if (should) lab.classList.add('right'); ok++; } else lab.classList.add('wrong');
+      });
+      fb.className = 'chk-fb fb ' + (ok === all.length ? 'ok' : 'bad');
+      fb.textContent = ok === all.length ? 'Richtig!' : 'Noch nicht ganz. Rot markiert ist, was du ändern solltest.';
+    };
+  });
+  document.querySelectorAll('[data-selects]').forEach(function (box) {
+    var row = box.nextElementSibling, btn = row.querySelector('.chk-btn'), fb = row.querySelector('.chk-fb');
+    btn.onclick = function () {
+      var all = box.querySelectorAll('select'), ok = 0;
+      all.forEach(function (s) { s.classList.remove('right', 'wrong'); if (s.value === s.dataset.ok) { s.classList.add('right'); ok++; } else s.classList.add('wrong'); });
+      fb.className = 'chk-fb fb ' + (ok === all.length ? 'ok' : 'bad');
+      fb.textContent = ok === all.length ? 'Richtig!' : 'Noch nicht ganz. Rot markiert ist, was du ändern solltest.';
+    };
+  });
+  document.querySelectorAll('form.answer').forEach(function (f) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var x = A.parse(f.querySelector('input').value), w = +f.dataset.wert, fb = f.querySelector('.fb');
+      if (!isFinite(x)) { fb.className = 'fb warn'; fb.textContent = 'Gib eine Zahl ein.'; return; }
+      var close = function (a) { return Math.abs(a - w) <= w * 0.015; };
+      if (close(x)) { fb.className = 'fb ok'; fb.textContent = 'Richtig! Vergleiche deinen Rechenweg mit der Lösung.'; }
+      else if (close(x * 1000) || close(x / 1000) || close(x * 100) || close(x / 100)) { fb.className = 'fb warn'; fb.textContent = 'Fast! Prüfe Einheit und Kommastelle.'; }
+      else { fb.className = 'fb bad'; fb.textContent = 'Noch nicht. Prüfe deine Rechnung oder klappe die Lösung auf.'; }
+    });
+  });
+})();
+</script>
+
+<!-- STANDARDS.md Abschnitt 4: Seitenfuß -->
+<style>
+.stdfuss{display:block;clear:both;margin:32px 0 0;padding:14px max(16px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));border-top:1px solid rgba(128,128,128,.35);font:12.5px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:inherit;text-align:left;position:relative;z-index:1}
+.stdfuss *{box-sizing:border-box}
+.stdfuss p{margin:0 0 8px;max-width:72ch}
+.stdfuss .stdfuss-row{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}
+.stdfuss .stdfuss-row button{font:inherit;font-weight:700;color:inherit;background:none;border:0;padding:5px 0;min-height:30px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.stdfuss .stdfuss-row button::before{content:"";border:4.5px solid transparent;border-left:6px solid currentColor;border-right:0;transition:transform .15s}
+.stdfuss .stdfuss-row button[aria-expanded="true"]::before{transform:rotate(90deg)}
+.stdfuss .stdfuss-row button[aria-expanded="true"]{text-decoration:underline;text-underline-offset:3px}
+.stdfuss .stdfuss-panel{max-width:72ch;margin-top:4px}
+.stdfuss .stdfuss-panel[hidden]{display:none}
+.stdfuss ul{margin:4px 0 8px;padding-left:20px}
+.stdfuss li{margin:3px 0}
+.stdfuss a{color:inherit;text-decoration:underline}
+.stdfuss .stdfuss-hint{opacity:.75;font-size:12px}
+</style>
+<footer class="stdfuss" lang="de">
+<p>Eigenes Unterrichtsmaterial. Kein offizielles Material der Bremer Bildungsbehörde. Dein Fortschritt wird nur in diesem Browser gespeichert.</p>
+<div class="stdfuss-row">
+<button type="button" aria-expanded="false" aria-controls="stdfuss-p1">Datenschutz</button>
+<button type="button" aria-expanded="false" aria-controls="stdfuss-p2">Impressum</button>
+<button type="button" aria-expanded="false" aria-controls="stdfuss-p3">Schriftlizenzen</button>
+</div>
+<div class="stdfuss-panel" id="stdfuss-p1" hidden>
+<ul>
+<li><b>Keine Datensammlung:</b> Diese Seite erhebt keine personenbezogenen Daten. Keine Anmeldung, keine Cookies, kein Tracking, keine Formulare, die Daten verschicken.</li>
+<li><b>Speicherung nur im Browser:</b> Fortschritt und Eingaben werden höchstens im Speicher deines Browsers auf diesem Gerät abgelegt (localStorage) und nicht übertragen. Du kannst sie in den Einstellungen deines Browsers löschen.</li>
+<li><b>Hosting:</b> Die Seite liegt bei GitHub Pages (GitHub, Inc., USA). GitHub verarbeitet beim Aufruf technisch notwendige Daten wie deine IP-Adresse. <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a></li>
+<li><b>Nichts von fremden Servern:</b> Schriften, Skripte und Bilder werden von dieser Seite selbst geladen.</li>
+<li><b>Deine Rechte:</b> Nach der DSGVO hast du das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung sowie auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde.</li>
+<li><b>Verantwortlich:</b> siehe Impressum.</li>
+<li><b>Datenschutzbeauftragter:</b> datenschutz nord GmbH, Konsul-Smidt-Straße 88, 28217 Bremen, office@datenschutz-nord.de</li>
+</ul> <a href="../datenschutz.html">Ausführliche Fassung</a>
+</div>
+<div class="stdfuss-panel" id="stdfuss-p2" hidden>
+<p><b>Oberschule an der Hermannsburg</b><br>Hermannsburg 32f<br>28259 Bremen<br>E-Mail: 505@schulverwaltung.bremen.de</p>
+<p>Vertreten durch den Schulleiter Achim Kaschub</p>
+</div>
+<div class="stdfuss-panel" id="stdfuss-p3" hidden>
+<p>Alle Schriften werden von dieser Seite selbst geladen, ohne Verbindung zu Google oder anderen Schriftdiensten. Sie stehen unter der SIL Open Font License 1.1 und wurden nicht verändert.</p>
+<ul><li><b>Carlito</b> – Copyright 2013 The Carlito Project Authors, with Reserved Font Name &quot;Carlito&quot;</li><li><b>Big Shoulders Display</b> – Copyright 2019 The Big Shoulders Project Authors</li><li><b>Big Shoulders Stencil Display</b> – Copyright 2019 The Big Shoulders Project Authors</li><li><b>IBM Plex Sans</b> – Copyright © 2017 IBM Corp. with Reserved Font Name &quot;Plex&quot;</li><li><b>IBM Plex Mono</b> – Copyright © 2017 IBM Corp. with Reserved Font Name &quot;Plex&quot;</li><li><b>Barlow Condensed</b> – Copyright 2017 The Barlow Project Authors</li><li><b>JetBrains Mono</b> – Copyright 2020 The JetBrains Mono Project Authors</li><li><b>Source Sans 3</b> – Copyright 2010-2024 Adobe, with Reserved Font Name &#x27;Source&#x27;. All Rights Reserved. Source is a trademark of Adobe in the United States and/or other countries.</li></ul>
+<a href="../assets/fonts/LIZENZEN.txt" target="_blank" rel="noopener">Vollständiger Lizenztext</a> (öffnet in neuem Tab)
+</div>
+<noscript><style>.stdfuss .stdfuss-panel[hidden]{display:block}.stdfuss .stdfuss-row{display:none}</style></noscript>
+<script>(function(){var b=document.querySelectorAll('.stdfuss-row button');b.forEach(function(x){x.addEventListener('click',function(){var on=x.getAttribute('aria-expanded')!=='true';b.forEach(function(y){y.setAttribute('aria-expanded','false');document.getElementById(y.getAttribute('aria-controls')).hidden=true;});if(on){x.setAttribute('aria-expanded','true');document.getElementById(x.getAttribute('aria-controls')).hidden=false;}});});})();</script>
+</footer>
+<script src="../assets/vollbild.js"></script>
+</body>
+</html>

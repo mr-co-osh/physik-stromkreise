@@ -2,7 +2,7 @@
    ab = Arbeitsblätter zum Wiederholen; links = Übungen auf dieser Seite */
 window.CHECKLISTEN = {};
 window.CHECKLISTEN.lk1 = {
-  tab: 'Lernkontrolle 1', training: '',
+  tab: 'Lernkontrolle 1', training: 'test-training/kurztest.html',
   titel: 'Bin ich fit für die Lernkontrolle 1?',
   info: 'Hier steht nach und nach alles, was du für die Lernkontrolle 1 können musst. Tippe ehrlich an, wie sicher du bist. Wo du „fast“ oder „noch nicht“ wählst, wiederholst du mit den Arbeitsblättern und den Links.',
   gruppen: [
